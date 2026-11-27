@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Phylax</title>
+<style>
+body{width:320px;margin:0;padding:16px;font-family:system-ui,sans-serif;color:#14201B;background:#F6F7F4}
+h1{font-size:18px;margin:0 0 4px}.muted{font-size:12px;color:#55605B}
+fieldset{border:1px solid #DDE3DE;border-radius:12px;background:#fff;margin:12px 0;padding:6px 12px}
+legend{font-size:12px;color:#55605B;padding:0 4px}
+label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px}
+input{width:18px;height:18px}
+</style></head>
+<body>
+<h1>Phylax</h1><div class="muted">Nothing you type leaves your device.</div>
+<fieldset><legend>Mode</legend>
+<label><input type="radio" name="mode" value="audit">Audit (log only)</label>
+<label><input type="radio" name="mode" value="redact">Redact (hide and preview)</label>
+<label><input type="radio" name="mode" value="block">Block (ask first)</label></fieldset>
+<fieldset><legend>Protect</legend>
+<!-- values must match the "type" strings your detect.ts returns -->
+<label><input type="checkbox" data-type="password">Passwords</label>
+<label><input type="checkbox" data-type="apikey">API keys</label>
+<label><input type="checkbox" data-type="fayda">Fayda ID</label>
+<label><input type="checkbox" data-type="phone">Phone numbers</label>
+<label><input type="checkbox" data-type="email">Emails</label></fieldset>
+<script type="module" src="/src/popup.ts"></script>
+</body></html>

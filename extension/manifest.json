@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Phylax",
+  "version": "0.1.0",
+  "description": "Hides secrets and personal data before you send them to AI tools.",
+  "permissions": ["storage", "offscreen"],
+  "host_permissions": ["http://127.0.0.1:8000/*", "http://localhost:8000/*"],
+  "background": { "service_worker": "src/background.ts", "type": "module" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": ["src/content.ts"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": { "default_popup": "popup.html", "default_title": "Phylax" }
+}
